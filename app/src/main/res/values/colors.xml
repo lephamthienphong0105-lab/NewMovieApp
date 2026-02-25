@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="LinearGradient_1">#C90404</color>
+    <color name="LinearGradient_2">#000000</color>
+    <color name="LinearGradient_3">#430707</color>
+    <color name="LinearGradient_4">#000000</color>
+    <color name="color_frgment_detail">#FF0000</color>
+</resources>
