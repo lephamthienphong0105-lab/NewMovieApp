@@ -44,7 +44,7 @@ class ActivityDetail : AppCompatActivity() {
             binding.tvRatingValue.text = "${it.rating}/5"
 
             Glide.with(this)
-                .load(it.posterUrl)
+                .load(it.imageUrl)
                 .placeholder(R.drawable.bg_activity_home)
                 .into(binding.imgPoster)
             if (it.cast.isNotEmpty()) {

@@ -15,7 +15,6 @@ class CastAdapter(private val castList: List<CastMember>) :
 
     class CastViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val imgActor: ImageView = view.findViewById(R.id.imgActor)
-        val tvActorName: TextView = view.findViewById(R.id.tvActorName)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CastViewHolder {
@@ -26,8 +25,6 @@ class CastAdapter(private val castList: List<CastMember>) :
 
     override fun onBindViewHolder(holder: CastViewHolder, position: Int) {
         val castMember = castList[position]
-        holder.tvActorName.text = castMember.name
-
         Glide.with(holder.itemView.context)
             .load(castMember.imageUrl)
             .placeholder(R.drawable.black)

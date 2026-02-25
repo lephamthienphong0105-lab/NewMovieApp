@@ -23,7 +23,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="34dp"
+                android:layout_marginTop="40dp"
                 android:src="@drawable/logo_play"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -97,12 +97,13 @@
                         android:background="@drawable/bg_hp_acti_home" />
 
                     <ImageView
+                        android:id="@+id/imgBannerTrailer"
                         android:layout_width="14dp"
                         android:layout_height="12dp"
                         android:layout_gravity="bottom|end"
                         android:layout_margin="16dp"
-                        android:src="@drawable/border_arrow_left"
-                        android:background="@drawable/ic_play_white_small"
+                        android:src="@drawable/ic_play_white_small"
+                        android:background="@drawable/border_arrow_left"
                         app:tint="#FFFFFF" />
 
                     <TextView

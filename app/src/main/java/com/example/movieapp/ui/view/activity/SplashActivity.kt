@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.example.movieapp.R
 import com.example.movieapp.databinding.ActivitySplashBinding
 import com.example.movieapp.ui.view.adapter.SplashAdapter
+import kotlinx.coroutines.delay
 
 class SplashActivity : AppCompatActivity() {
 
@@ -55,19 +56,38 @@ class SplashActivity : AppCompatActivity() {
                 .alpha(1f)
                 .setDuration(1000)
                 .start()
+            binding.tvPrivacy.animate()
+                .alpha(1f)
+                .setDuration(1000)
+                .start()
+            binding.ivLogo.animate()
+                .alpha(1f)
+                .setDuration(1000)
+                .start()
         }, 3000)
     }
 
     private fun setupRecyclerView() {
         val images = listOf(
-            R.drawable.m1, R.drawable.m2, R.drawable.m3,
-            R.drawable.m4, R.drawable.m5, R.drawable.m6
+            R.drawable.m1,
+            R.drawable.m2,
+            R.drawable.m3,
+            R.drawable.m4,
+            R.drawable.m5,
+            R.drawable.m6,
+            R.drawable.m7,
+            R.drawable.m8,
+            R.drawable.m9,
+            R.drawable.m10,
+            R.drawable.m11,
+            R.drawable.m12,
+            R.drawable.m13
         )
 
         val splashAdapter = SplashAdapter(images)
 
         binding.recyclerSplash.apply {
-            layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
+            layoutManager = StaggeredGridLayoutManager(3 , StaggeredGridLayoutManager.VERTICAL)
             adapter = splashAdapter
         }
     }
