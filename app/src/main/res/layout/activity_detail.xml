@@ -18,7 +18,8 @@
             android:layout_height="400dp"
             android:scaleType="centerCrop"
             android:src="@drawable/image_bl_win_detail"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:layout_editor_absoluteX="-60dp" />
 
         <LinearLayout
             android:id="@+id/layoutHeader"
