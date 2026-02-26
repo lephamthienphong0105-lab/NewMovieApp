@@ -14,6 +14,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardFeatured"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="120dp">
@@ -37,7 +38,7 @@
                 android:background="@drawable/border_avt_detail"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="6dp"
-                android:text="Recently Watched"
+                android:text="@string/recently_watched"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 app:layout_constraintBottom_toBottomOf="@+id/imgLogo"
@@ -50,7 +51,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="serif"
-                android:text="Welcome,"
+                android:text="@string/welcome_text"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
                 android:textStyle="italic"
@@ -62,7 +63,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Arpan"
+                android:text="@string/arpan_text"
                 android:textColor="#FFFFFF"
                 android:textSize="28sp"
                 android:textStyle="bold"
@@ -70,66 +71,96 @@
                 app:layout_constraintStart_toEndOf="@+id/tvWelcome"
                 app:layout_constraintTop_toTopOf="@+id/tvWelcome" />
 
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardFeatured"
-                android:layout_width="match_parent"
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgBannerPoster"
+                android:layout_width="380dp"
                 android:layout_height="200dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="8dp"
-                app:layout_constraintTop_toBottomOf="@+id/tvWelcome">
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="20dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/view_harry_potter"
+                app:cornerSize="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvWelcome"/>
 
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="#80000000"
+                app:cardCornerRadius="4dp"
+                app:layout_constraintStart_toStartOf="@+id/imgBannerPoster"
+                app:layout_constraintTop_toTopOf="@+id/imgBannerPoster">
 
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/ic_play_white_small"
-                        tools:ignore="ContentDescription" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/bg_hp_acti_home" />
-
-                    <ImageView
-                        android:id="@+id/imgBannerTrailer"
-                        android:layout_width="14dp"
-                        android:layout_height="12dp"
-                        android:layout_gravity="bottom|end"
-                        android:layout_margin="16dp"
-                        android:src="@drawable/ic_play_white_small"
-                        android:background="@drawable/border_arrow_left"
-                        app:tint="#FFFFFF" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="bottom|start"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginBottom="32dp"
-                        android:text="Harry Potter"
-                        android:textColor="#FFD700"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-                </FrameLayout>
+                <TextView
+                    android:layout_width="26dp"
+                    android:layout_height="20dp"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:text="10+"
+                    android:textColor="@android:color/white"
+                    android:background="@drawable/bg_blur"
+                    android:textSize="7sp"
+                    android:fontFamily="@font/reggae_one_regular" />
             </androidx.cardview.widget.CardView>
+
+            <View
+                android:id="@+id/titleBackground"
+                android:layout_width="119dp"
+                android:layout_height="33dp"
+                android:background="@drawable/bg_blur"
+                app:layout_constraintBottom_toBottomOf="@+id/imgBannerPoster"
+                app:layout_constraintStart_toStartOf="@+id/imgBannerPoster" />
+
+            <TextView
+                android:id="@+id/txtSubTitle"
+                android:layout_width="106dp"
+                android:layout_height="17dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginBottom="3dp"
+                android:text="and the cursed child"
+                android:textColor="#FFFAFA"
+                android:textSize="8sp"
+                app:layout_constraintBottom_toBottomOf="@+id/titleBackground"
+                app:layout_constraintStart_toStartOf="@+id/titleBackground" />
+
+            <TextView
+                android:id="@+id/txtTitle"
+                android:layout_width="106dp"
+                android:layout_height="17dp"
+                android:fontFamily="@font/poppins_semi_bold"
+                android:text="Harry Potter"
+                android:textColor="#FF0000"
+                android:textSize="15sp"
+                app:layout_constraintBottom_toTopOf="@+id/txtSubTitle"
+                app:layout_constraintStart_toStartOf="@+id/txtSubTitle" />
+
+            <ImageView
+                android:id="@+id/btnPlay"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/border_arrow_left"
+                android:padding="12dp"
+                android:src="@drawable/ic_play_white_small"
+                app:layout_constraintBottom_toBottomOf="@+id/imgBannerPoster"
+                app:layout_constraintEnd_toEndOf="@+id/imgBannerPoster" />
 
             <TextView
                 android:id="@+id/tvPopularTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Popular"
+                android:text="@string/popular"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/cardFeatured"
-                app:layout_constraintTop_toBottomOf="@+id/cardFeatured" />
+                app:layout_constraintStart_toStartOf="@+id/imgBannerPoster"
+                app:layout_constraintTop_toBottomOf="@+id/imgBannerPoster" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -147,7 +178,8 @@
                 android:id="@+id/rvPopular"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginStart="20dp"
                 android:clipToPadding="false"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
@@ -161,11 +193,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Todays pick"
+                android:text="@string/todays_pick"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/cardFeatured"
+                app:layout_constraintStart_toStartOf="@+id/imgBannerPoster"
                 app:layout_constraintTop_toBottomOf="@+id/rvPopular" />
 
             <TextView
@@ -183,6 +215,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:layout_marginStart="20dp"
                 android:clipToPadding="false"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
@@ -197,9 +230,9 @@
     <androidx.cardview.widget.CardView
         android:layout_width="224dp"
         android:layout_height="45dp"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginBottom="56dp"
-        app:cardBackgroundColor="#CC222222"
+        android:layout_marginHorizontal="45dp"
+        android:layout_marginBottom="36dp"
+        app:cardBackgroundColor="#000000"
         app:cardCornerRadius="6px"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -214,24 +247,24 @@
             android:weightSum="3">
 
             <ImageView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_width="25dp"
+                android:layout_height="19.44dp"
                 android:layout_weight="1"
                 android:src="@drawable/ic_home"
 
                 />
 
             <ImageView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_width="22dp"
+                android:layout_height="19.44dp"
                 android:layout_weight="1"
                 android:src="@drawable/ic_find"
 
                 />
 
             <ImageView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_width="22dp"
+                android:layout_height="19.44dp"
                 android:layout_weight="1"
                 android:src="@drawable/ic_human"
 

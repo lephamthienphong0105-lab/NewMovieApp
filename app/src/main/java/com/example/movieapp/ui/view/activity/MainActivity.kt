@@ -42,8 +42,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupDualFontText() {
-        val part1 = "Welcome"
-        val part2 = "Arpan"
+        val part1 = getString(R.string.welcome_text)
+        val part2 = getString(R.string.arpan_text)
         val fullText = "$part1, $part2"
 
         val spannableString = SpannableString(fullText)

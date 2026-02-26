@@ -16,6 +16,10 @@ class ActivityDetail : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailBinding
 
+    companion object {
+        const val EXTRA_MOVIE_DATA = "MOVIE_DATA"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -29,7 +33,8 @@ class ActivityDetail : AppCompatActivity() {
             v.setPadding(systemBars.left, 0, systemBars.right, systemBars.bottom)
             insets
         }
-        val movie = intent.getSerializableExtra("MOVIE_DATA") as? Movie
+
+        val movie = intent.getSerializableExtra(EXTRA_MOVIE_DATA) as? Movie
 
         setupUI(movie)
         setupEvents()
@@ -47,6 +52,7 @@ class ActivityDetail : AppCompatActivity() {
                 .load(it.imageUrl)
                 .placeholder(R.drawable.bg_activity_home)
                 .into(binding.imgPoster)
+
             if (it.cast.isNotEmpty()) {
                 binding.cast.apply {
                     layoutManager = LinearLayoutManager(this@ActivityDetail, LinearLayoutManager.HORIZONTAL, false)

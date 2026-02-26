@@ -15,7 +15,7 @@
         <ImageView
             android:id="@+id/imgPoster"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
+            android:layout_height="440dp"
             android:scaleType="centerCrop"
             android:src="@drawable/image_bl_win_detail"
             app:layout_constraintTop_toTopOf="parent"
@@ -197,7 +197,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="24dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/lineend">

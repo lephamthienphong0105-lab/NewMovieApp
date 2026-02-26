@@ -1,7 +1,7 @@
 package com.example.movieapp.ui.view.fragment
 
+import HorizontalSpaceItemDecoration
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -42,24 +42,36 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupRecyclerViews() {
+        val popularDecoration = HorizontalSpaceItemDecoration(
+            space1 = getPx(20),
+            space2 = getPx(20),
+            defaultSpace = getPx(20)
+        )
         popularAdapter = MovieAdapter { movie -> navigateToDetail(movie) }
         binding.rvPopular.apply {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             adapter = popularAdapter
+            addItemDecoration(popularDecoration)
         }
 
+        val todaysPickDecoration = HorizontalSpaceItemDecoration(
+            space1 = getPx(19),
+            space2 = getPx(11),
+            defaultSpace = getPx(20)
+        )
         todaysPickAdapter = MovieAdapter { movie -> navigateToDetail(movie) }
         binding.rvTodaysPick.apply {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             adapter = todaysPickAdapter
+            addItemDecoration(todaysPickDecoration)
         }
     }
-
     private fun observeViewModel() {
         viewModel.movies.observe(viewLifecycleOwner) { movieList ->
             if (movieList.isNotEmpty()) {
                 popularAdapter.submitList(movieList)
                 todaysPickAdapter.submitList(movieList.reversed())
+
             }
         }
     }
@@ -67,7 +79,8 @@ class HomeFragment : Fragment() {
     private fun navigateToDetail(movie: Movie) {
         val intent = Intent(requireContext(), ActivityDetail::class.java)
         val bundle = Bundle()
-        bundle.putSerializable("MOVIE_DATA", movie)
+        bundle.putSerializable(ActivityDetail.EXTRA_MOVIE_DATA, movie)
+
         intent.putExtras(bundle)
         startActivity(intent)
     }
@@ -76,4 +89,8 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+    private fun getPx(dp: Int): Int {
+        return (dp * resources.displayMetrics.density).toInt()
+    }
 }
+

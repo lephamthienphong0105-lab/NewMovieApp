@@ -38,7 +38,6 @@ class MovieAdapter(
         private val imgPoster: ImageView = itemView.findViewById(R.id.imgPoster)
 
         fun bind(movie: Movie) {
-            Log.d("CHECK", "11111111111111111: ${movie.imageUrl}")
 
             Glide.with(itemView.context)
                 .load(movie.imageUrl)

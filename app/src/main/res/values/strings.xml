@@ -7,6 +7,15 @@
     <string name="second_fragment_label">Second Fragment</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
+    <string name="welcome_text">Welcome</string>
+    <string name="arpan_text">Arpan</string>
+    <string name="recently_watched">Recently Watched</string>
+    <string name="age_10_plus">10+</string>
+    <string name="harry_potter">Harry Potter</string>
+    <string name="cursed_child">and the cursed child</string>
+    <string name="popular">Popular</string>
+    <string name="todays_pick">Todays pick</string>
+    <string name="see_all">See all ></string>
 
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris

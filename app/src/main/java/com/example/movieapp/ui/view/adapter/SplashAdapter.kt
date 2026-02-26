@@ -1,37 +1,33 @@
 package com.example.movieapp.ui.view.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import androidx.annotation.NonNull
 import androidx.recyclerview.widget.RecyclerView
-import com.example.movieapp.R
+// Import file binding (Android Studio sẽ tự sinh ra từ file item_splash.xml)
+import com.example.movieapp.databinding.ItemSplashBinding
 
 class SplashAdapter(private val imageList: List<Int?>) :
-    RecyclerView.Adapter<SplashAdapter.ViewHolder?>() {
-    @NonNull
-    override fun onCreateViewHolder(@NonNull parent: ViewGroup, viewType: Int): ViewHolder {
-        val view: View = LayoutInflater.from(parent.getContext())
-            .inflate(R.layout.item_splash, parent, false)
-        return ViewHolder(view)
+    RecyclerView.Adapter<SplashAdapter.SplashViewHolder>() {
 
+    class SplashViewHolder(val binding: ItemSplashBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SplashViewHolder {
+        val binding = ItemSplashBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return SplashViewHolder(binding)
     }
 
-
-    override fun onBindViewHolder(@NonNull holder: ViewHolder, position: Int) {
-        holder.imageView.setImageResource(imageList.get(position)!!)
+    override fun onBindViewHolder(holder: SplashViewHolder, position: Int) {
+        val imageRes = imageList[position]
+        if (imageRes != null) {
+            holder.binding.imgPoster.setImageResource(imageRes)
+        }
     }
 
     override fun getItemCount(): Int {
         return imageList.size
-    }
-
-    class ViewHolder(@NonNull itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var imageView: ImageView
-
-        init {
-            imageView = itemView.findViewById<ImageView?>(R.id.imgPoster)
-        }
     }
 }
