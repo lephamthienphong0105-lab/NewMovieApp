@@ -1,12 +1,12 @@
 plugins {
-    alias(libs.plugins.android.application)
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("kotlin-parcelize")
 }
 
 android {
     namespace = "com.example.movieapp"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.movieapp"
@@ -14,7 +14,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -27,45 +26,44 @@ android {
             )
         }
     }
+
     buildFeatures {
         viewBinding = true
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-}
 
-dependencies {
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
-    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:12.1.0")
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    dependencies {
-        // OKHTTP
-        implementation("com.squareup.okhttp3:okhttp:4.12.0")
-        implementation("com.google.code.gson:gson:2.10.1")
+    kotlinOptions {
+        jvmTarget = "21"
     }
-    // retrofit
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    // GSON
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    // coroutine
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2")
+
     dependencies {
+
+        implementation("androidx.core:core-ktx:1.13.1")
+        implementation("androidx.appcompat:appcompat:1.7.0")
+        implementation("com.google.android.material:material:1.12.0")
+        implementation("androidx.activity:activity-ktx:1.9.0")
+        implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+
         implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
         implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
-        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-        implementation("com.github.bumptech.glide:glide:4.16.0")
 
+        implementation("androidx.recyclerview:recyclerview:1.4.0")
+
+        implementation("com.squareup.okhttp3:okhttp:4.12.0")
+        implementation("com.squareup.retrofit2:retrofit:2.9.0")
+        implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+        implementation("com.google.code.gson:gson:2.10.1")
+
+        implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+
+        implementation("com.github.bumptech.glide:glide:4.16.0")
+        implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:12.1.0")
+
+        testImplementation("junit:junit:4.13.2")
+        androidTestImplementation("androidx.test.ext:junit:1.1.5")
+        androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     }
-    implementation ("androidx.recyclerview:recyclerview:1.4.0")
 }

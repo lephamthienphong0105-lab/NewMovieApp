@@ -78,10 +78,7 @@ class HomeFragment : Fragment() {
 
     private fun navigateToDetail(movie: Movie) {
         val intent = Intent(requireContext(), ActivityDetail::class.java)
-        val bundle = Bundle()
-        bundle.putSerializable(ActivityDetail.EXTRA_MOVIE_DATA, movie)
-
-        intent.putExtras(bundle)
+        intent.putExtra(ActivityDetail.EXTRA_MOVIE_DATA, movie)
         startActivity(intent)
     }
 

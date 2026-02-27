@@ -1,9 +1,9 @@
-package com.example.movieapp.data.models
-
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import java.io.Serializable
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class CastMember(
     @SerializedName("name") val name: String,
     @SerializedName("imageUrl") val imageUrl: String
-) : Serializable
+) : Parcelable

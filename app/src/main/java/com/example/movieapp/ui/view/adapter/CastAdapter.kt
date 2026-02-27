@@ -1,12 +1,11 @@
 package com.example.movieapp.ui.view.adapter
 
+import CastMember
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.movieapp.R
-import com.example.movieapp.data.models.CastMember
-// Nhớ import file Binding này (Android Studio có thể tự import khi bạn gõ)
 import com.example.movieapp.databinding.ItemCastBinding
 
 class CastAdapter(private val castList: List<CastMember>) :
