@@ -69,6 +69,7 @@ class HomeFragment : Fragment() {
     private fun observeViewModel() {
         viewModel.movies.observe(viewLifecycleOwner) { movieList ->
             if (movieList.isNotEmpty()) {
+                val firstMovie = movieList[0]
                 popularAdapter.submitList(movieList)
                 todaysPickAdapter.submitList(movieList.reversed())
 

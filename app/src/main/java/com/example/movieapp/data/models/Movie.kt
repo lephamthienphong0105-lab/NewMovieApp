@@ -1,6 +1,5 @@
 package com.example.movieapp.data.models
 
-import CastMember
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 import com.google.gson.annotations.SerializedName

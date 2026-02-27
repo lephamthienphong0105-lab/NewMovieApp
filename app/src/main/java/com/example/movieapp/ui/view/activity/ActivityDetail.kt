@@ -34,7 +34,7 @@ class ActivityDetail : AppCompatActivity() {
             insets
         }
 
-        val movie = intent.getSerializableExtra(EXTRA_MOVIE_DATA) as? Movie
+        val movie = intent.getParcelableExtra<Movie>(EXTRA_MOVIE_DATA)
 
         setupUI(movie)
         setupEvents()
