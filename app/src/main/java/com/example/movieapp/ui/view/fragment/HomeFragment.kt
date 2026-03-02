@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.movieapp.data.models.Movie
 import com.example.movieapp.databinding.FragmentHomeBinding
-import com.example.movieapp.ui.view.activity.ActivityDetail
+import com.example.movieapp.ui.view.activity.DetailActivity
 import com.example.movieapp.ui.view.adapter.MovieAdapter
 import com.example.movieapp.ui.viewmodel.HomeViewModel
 
@@ -55,8 +55,8 @@ class HomeFragment : Fragment() {
         }
 
         val todaysPickDecoration = HorizontalSpaceItemDecoration(
-            space1 = getPx(19),
-            space2 = getPx(11),
+            space1 = getPx(20),
+            space2 = getPx(20),
             defaultSpace = getPx(20)
         )
         todaysPickAdapter = MovieAdapter { movie -> navigateToDetail(movie) }
@@ -78,8 +78,8 @@ class HomeFragment : Fragment() {
     }
 
     private fun navigateToDetail(movie: Movie) {
-        val intent = Intent(requireContext(), ActivityDetail::class.java)
-        intent.putExtra(ActivityDetail.EXTRA_MOVIE_DATA, movie)
+        val intent = Intent(requireContext(), DetailActivity::class.java)
+        intent.putExtra(DetailActivity.EXTRA_MOVIE_DATA, movie)
         startActivity(intent)
     }
 

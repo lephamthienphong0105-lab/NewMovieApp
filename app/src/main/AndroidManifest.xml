@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MovieApp">
 
-        <activity android:name=".ui.view.activity.ActivityDetail" />
+        <activity android:name=".ui.view.activity.DetailActivity" />
         <activity android:name=".ui.view.activity.MainActivity" />
         <activity
             android:name=".ui.view.activity.SplashActivity"

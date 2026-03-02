@@ -8,11 +8,9 @@
     android:padding="8dp">
 
     <androidx.cardview.widget.CardView
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        app:cardCornerRadius="40dp"
-        app:cardElevation="0dp">
-
+        android:layout_width="100dp"
+        android:layout_height="150dp"
+        app:cardCornerRadius="15dp">
         <ImageView
             android:id="@+id/imgActor"
             android:layout_width="match_parent"
@@ -29,7 +27,6 @@
         android:gravity="center"
         android:maxLines="2"
         android:text="Actor Name"
-        android:textColor="#000"
-        android:textSize="15sp" />
+        android:textColor="#FFFFFF" android:textSize="14sp" />
 
 </LinearLayout>

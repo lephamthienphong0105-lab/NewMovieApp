@@ -17,13 +17,14 @@
             android:id="@+id/cardFeatured"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="120dp">
+            android:paddingBottom="120dp"
+            >
 
             <ImageView
                 android:id="@+id/imgLogo"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="40dp"
                 android:src="@drawable/logo_play"
                 app:layout_constraintStart_toStartOf="parent"
@@ -34,7 +35,7 @@
                 android:id="@+id/tvRecentlyWatched"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
+                android:layout_marginEnd="20dp"
                 android:background="@drawable/border_avt_detail"
                 android:paddingHorizontal="12dp"
                 android:paddingVertical="6dp"
@@ -73,17 +74,17 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgBannerPoster"
-                android:layout_width="380dp"
-                android:layout_height="200dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:scaleType="centerCrop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginHorizontal="20dp"
+                android:adjustViewBounds="true"
                 android:src="@drawable/view_harry_potter"
                 app:cornerSize="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.444"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvWelcome"/>
+                app:layout_constraintTop_toBottomOf="@+id/tvWelcome" />
 
             <androidx.cardview.widget.CardView
                 android:layout_width="wrap_content"
@@ -166,6 +167,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="See all >"
+                android:layout_marginEnd="20dp"
                 android:textColor="#FFFEFE"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="@+id/tvPopularTitle"
@@ -179,12 +181,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginStart="20dp"
                 android:clipToPadding="false"
                 android:orientation="horizontal"
-                android:paddingStart="16dp"
+                android:paddingStart="20dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintTop_toBottomOf="@+id/tvPopularTitle"
+
 
                  />
 
@@ -206,6 +208,7 @@
                 android:text="See all >"
                 android:textColor="#FFFEFE"
                 android:textSize="14sp"
+                android:layout_marginEnd="20dp"
                 app:layout_constraintBottom_toBottomOf="@+id/tvTodaysPickTitle"
                 app:layout_constraintEnd_toEndOf="@+id/cardFeatured"
                 app:layout_constraintTop_toTopOf="@+id/tvTodaysPickTitle" />
@@ -215,10 +218,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:layout_marginStart="20dp"
                 android:clipToPadding="false"
                 android:orientation="horizontal"
-                android:paddingStart="16dp"
+                android:paddingStart="20dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintTop_toBottomOf="@+id/tvTodaysPickTitle"
 

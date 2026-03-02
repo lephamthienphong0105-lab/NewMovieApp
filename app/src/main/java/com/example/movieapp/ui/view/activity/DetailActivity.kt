@@ -12,7 +12,7 @@ import com.example.movieapp.data.models.Movie
 import com.example.movieapp.databinding.ActivityDetailBinding
 import com.example.movieapp.ui.view.adapter.CastAdapter
 
-class ActivityDetail : AppCompatActivity() {
+class DetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailBinding
 
@@ -55,7 +55,7 @@ class ActivityDetail : AppCompatActivity() {
 
             if (it.cast.isNotEmpty()) {
                 binding.cast.apply {
-                    layoutManager = LinearLayoutManager(this@ActivityDetail, LinearLayoutManager.HORIZONTAL, false)
+                    layoutManager = LinearLayoutManager(this@DetailActivity, LinearLayoutManager.HORIZONTAL, false)
                     adapter = CastAdapter(it.cast)
                 }
             }

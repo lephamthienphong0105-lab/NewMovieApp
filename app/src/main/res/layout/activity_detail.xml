@@ -12,14 +12,18 @@
         android:layout_height="wrap_content"
         android:paddingBottom="40dp">
 
-        <ImageView
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgPoster"
             android:layout_width="match_parent"
             android:layout_height="440dp"
+            android:adjustViewBounds="true"
             android:scaleType="centerCrop"
             android:src="@drawable/image_bl_win_detail"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:layout_editor_absoluteX="-60dp" />
+            app:cornerSize="24dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <LinearLayout
             android:id="@+id/layoutHeader"
@@ -56,11 +60,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="43dp"
             android:fontFamily="@font/reggae_one_regular"
             android:gravity="center"
             android:text="Black Widow"
             android:textColor="#FF0000"
-            android:textSize="32sp"
+            android:textSize="35sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgPoster" />
@@ -69,7 +74,7 @@
             android:id="@+id/tvSubtitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="Marvel Studios • Action"
             android:textColor="#DBDBDB"
@@ -93,6 +98,7 @@
                 style="?android:attr/ratingBarStyleSmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:numStars="5"
                 android:progressTint="#EF5050"
                 android:rating="4.8" />
@@ -114,6 +120,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
             android:gravity="center"
+            android:layout_marginTop="32dp"
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/layoutRating">
 
@@ -174,7 +181,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="30dp"
-            android:gravity="center"
+
+            android:layout_marginTop="8dp"
             android:text="Black Widow is a 2021 American superhero film based on Marvel Comics featuring the character of the same name. Produced by Marvel Studios..."
             android:textColor="#FFFFFF"
             android:textSize="14sp"
@@ -186,7 +194,8 @@
             android:id="@+id/lineend"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginHorizontal="18dp"
             android:background="#FFFFFF"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -197,6 +206,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/lineend">
@@ -225,11 +235,13 @@
             android:id="@+id/cast"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:clipToPadding="false"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             app:layout_constraintTop_toBottomOf="@+id/lnDes"
+            tools:layout_editor_absoluteX="-147dp"
             tools:listitem="@layout/item_cast" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
